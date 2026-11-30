@@ -1,0 +1,78 @@
+{
+  "status": "completed",
+  "demand": {
+    "id": "augmented_delta_d6",
+    "features": "augmented",
+    "target": "delta_last",
+    "depth": 6
+  },
+  "wind": "baseline",
+  "solar": "frozen v1",
+  "selection": "validation-only; historical test used after freeze for descriptive reporting",
+  "test_metrics": [
+    {
+      "target": "demand",
+      "mae_mw": 391.1115449074456,
+      "rmse_mw": 538.8431709374249,
+      "r2": 0.9900141077583672,
+      "n": 1754,
+      "percentage_actual_mw_exclusive": 1.0,
+      "percentage_n": 1754,
+      "mape_percent": 0.801761767119364,
+      "rmspe_percent": 1.0940655844226115
+    },
+    {
+      "target": "solar",
+      "mae_mw": 246.59988329023338,
+      "rmse_mw": 521.6907633956853,
+      "r2": 0.9934841828140305,
+      "n": 1754,
+      "percentage_actual_mw_exclusive": 50.0,
+      "percentage_n": 813,
+      "mape_percent": 15.19006882616791,
+      "rmspe_percent": 54.39791546146846
+    },
+    {
+      "target": "wind",
+      "mae_mw": 568.844670384406,
+      "rmse_mw": 766.6734660971716,
+      "r2": 0.9881580852428112,
+      "n": 1754,
+      "percentage_actual_mw_exclusive": 50.0,
+      "percentage_n": 1754,
+      "mape_percent": 6.941723873260915,
+      "rmspe_percent": 14.809703488785258
+    },
+    {
+      "target": "net_load",
+      "mae_mw": 698.7098490395141,
+      "rmse_mw": 947.105578168727,
+      "r2": 0.9868402594413516,
+      "n": 1754,
+      "percentage_actual_mw_exclusive": 0.0,
+      "percentage_n": 1754,
+      "mape_percent": 2.5058582830716514,
+      "rmspe_percent": 3.69796175393686
+    }
+  ],
+  "example": {
+    "issued_at_utc": "2024-10-20T04:00:00+00:00",
+    "target_time_utc": "2024-10-20T05:00:00+00:00",
+    "horizon_hours": 1,
+    "region_id": "ERCOT",
+    "model_version": "h1-ercot-90-5-5-demand-improved-v2",
+    "data_quality_status": "complete",
+    "target_families": {
+      "demand": "xgboost",
+      "solar": "lstm",
+      "wind": "lstm"
+    },
+    "demand_mw": 44641.97617404514,
+    "solar_mw": 1.9066571219628448,
+    "wind_mw": 19113.259765625,
+    "net_load_mw": 25526.809751298177
+  },
+  "baseline_unchanged": true,
+  "independent_future_evidence": false,
+  "checkpoint_version": "h1-ercot-90-5-5-demand-improved-v2"
+}

@@ -1,0 +1,20 @@
+{
+  "demand": {
+    "id": "augmented_delta_d6",
+    "features": "augmented",
+    "target": "delta_last",
+    "depth": 6
+  },
+  "wind": "baseline",
+  "solar": "frozen v1",
+  "selection_data": "development/validation only",
+  "test_scored_before_freeze": false,
+  "bundle_sha256": {
+    "demand.json": "094873a9370a0e4a371579f3c0c5cbcbc054bc60aaa6928f42abb21a8278ed0b",
+    "solar.keras": "bdc9f3b4c6734dda327fd503c86822a4be3233eb871a820a9c3b5bc314f083d3",
+    "solar_scalers.joblib": "3ea6ac7891d72ab3ed30a3fb1828d7689053b4a503cf9c2f70d3d6684a87d81c",
+    "wind.keras": "52503d4facb021854438feb8a824c90cd94f0580efeb7e990979323a7cb62714",
+    "wind_scalers.joblib": "4b556b9a183666e1ee829404e747cd46047b9d007ac59815f4abf48a16aea1a0"
+  },
+  "design_sha256": "65d37ff3e1115ce18a71ef4a246472eeb1dcfffba2007ccb9c733d5e30319b15"
+}

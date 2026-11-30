@@ -1,5 +1,29 @@
 # GridMind H1 baseline
 
+## Recoverable demand-improved checkpoint
+
+`gridmind_h1/models/h1-v2-demand/` preserves the first improved H1 version separately from v1. It uses augmented residual XGBoost demand and the unchanged v1 solar/wind predictors. All four full-test results are saved in `results/v2-demand/`.
+
+| Output | V2 MAE MW | V2 RMSE MW |
+|---|---:|---:|
+| Demand | 391.11 | 538.84 |
+| Solar | 246.60 | 521.69 |
+| Wind | 568.84 | 766.67 |
+| Net load | 698.71 | 947.11 |
+
+Net-load MAPE is 2.505858%, RMSPE 3.697962%, R2 0.986840. These remain retrospective historical test scores. Demand and solar beat the released reference, but wind and net load do not yet. Wind-only development must keep this checkpoint untouched.
+
+Select v2 explicitly; the default remains v1 for backwards compatibility:
+
+```powershell
+python -m gridmind_h1 predict --bundle gridmind_h1/models/h1-v2-demand --history example_history.csv
+python -m gridmind_h1 evaluate --bundle gridmind_h1/models/h1-v2-demand --data ../data/raw/ercot_2021_2024_hourly.csv --output outputs/v2_replay
+```
+
+V2 requires at least **168** observed hours because it uses weekly demand features. V1 requires 72. Both are rolling one-hour forecasts. The latest checkpoint's model/scaler bytes and selected feature/target modes are stored in its manifest.
+
+## Original frozen v1
+
 This folder is the standalone selected forecasting module. It contains **only H1**:
 
 - Demand: one XGBoost predictor.

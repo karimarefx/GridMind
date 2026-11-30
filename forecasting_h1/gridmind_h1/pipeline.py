@@ -115,8 +115,9 @@ class H1Forecaster:
 
     def forecast_next(self, history: pd.DataFrame) -> dict:
         validate(history)
-        if len(history) < 72:
-            raise ValueError('At least 72 consecutive hourly observations are required')
+        needed = self.manifest.get('minimum_history_hours', 168 if self.manifest.get('feature_modes', {}).get('demand') == 'augmented' else 72)
+        if len(history) < needed:
+            raise ValueError(f'At least {needed} consecutive hourly observations are required')
         history = history.copy(deep=False)
         history.index = history.index.tz_convert('UTC')
         target = history.index[-1] + pd.Timedelta(hours=1)

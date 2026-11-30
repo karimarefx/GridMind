@@ -19,4 +19,4 @@ gridmind-h1 = "gridmind_h1.__main__:main"
 include = ["gridmind_h1*"]
 
 [tool.setuptools.package-data]
-gridmind_h1 = ["models/h1-v1/*"]
+gridmind_h1 = ["models/h1-v1/*", "models/h1-v2-demand/*"]
