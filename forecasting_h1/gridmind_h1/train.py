@@ -22,9 +22,9 @@ def complete_manifest(folder: Path, manifest: dict):
     (folder / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
 
 
-def lstm_model(kind: str, channels: int, tf):
+def lstm_model(kind: str, channels: int, tf, seed=42):
     tf.keras.backend.clear_session()
-    tf.keras.utils.set_random_seed(42)
+    tf.keras.utils.set_random_seed(seed)
     tf.config.experimental.enable_op_determinism()
     keras = tf.keras
     units = (64, 32, 32) if kind == 'solar' else (128, 64, 64)

@@ -1,0 +1,34 @@
+{
+  "repository": "https://github.com/rpglab/ML_ERCOT-NetLoad_Forecasting",
+  "revision": "a0c8d526a2d39280b5604bd8fa3bc23198367f1e",
+  "remote_main_matches_revision": true,
+  "notebooks": [
+    {
+      "repo_path": "LSTM Indirect Method/1_LSTM_total load.ipynb",
+      "git_blob_sha1": "0f63760f6b168cdb09dc9f981b0caee4132ca0d3",
+      "sha256": "f7b8ad6d9f5d37150532552064170a5abc36423e1e3d9ad110680cc34f14e9a1",
+      "verified_against_public_tree": true
+    },
+    {
+      "repo_path": "LSTM Indirect Method/2_LSTM_wind power.ipynb",
+      "git_blob_sha1": "4dd3393a2486d770c2850a241be35f2826e775bd",
+      "sha256": "ee1732623739d701b65689b1b863625f21c4b2062ae195ea1ebdd2d9687e139d",
+      "verified_against_public_tree": true
+    },
+    {
+      "repo_path": "LSTM Indirect Method/3_LSTM_solar power.ipynb",
+      "git_blob_sha1": "bbaa6aa185553c8262ab7ef8b9f62995c5d9ebaa",
+      "sha256": "354a1d2f3f3bb2dbe188d5b9ecb2edea66105f86f5c708230237ab4fdaa7d112",
+      "verified_against_public_tree": true
+    }
+  ],
+  "wind_reference": {
+    "calendar": "training-fit one-hot hour/day/month/year, unscaled, local America/Chicago clock",
+    "continuous": "wind_generation and wind_installed standardized on raw training rows",
+    "target": "wind generation standardized on raw training rows",
+    "window": "24 previous observed hours"
+  },
+  "controlled_adaptation": "retain H1 common 168-hour supervised eligibility and last-observed capacity for clipping; fixed categorical vocabulary filtered to values present in training. This is reference-like preprocessing, not an exact full-workflow reproduction.",
+  "solar": "kept unchanged; upstream continuous-only solar scaling, feature order, 365.25 day-year and nonuniform weights differ from H1",
+  "demand": "retain XGBoost; compare declared historical features and level/residual targets on shared validation folds"
+}

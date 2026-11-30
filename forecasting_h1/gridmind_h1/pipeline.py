@@ -79,9 +79,20 @@ class H1Forecaster:
         if kind == 'demand':
             return self.models[kind].predict(x)
         sc = self.scalers[kind]; channels = sc['channels']
-        sequence = sc['x_scaler'].transform(x.reshape(-1, channels)).reshape(-1, 24, channels).astype('float32')
+        sequence = (x.reshape(-1, 24, channels).astype('float32') if sc.get('pre_scaled_inputs') else
+                    sc['x_scaler'].transform(x.reshape(-1, channels)).reshape(-1, 24, channels).astype('float32'))
         scaled = self.models[kind].predict(sequence, batch_size=256, verbose=0)
         return sc['y_scaler'].inverse_transform(scaled).ravel()
+
+    def _features(self, frame, kind):
+        mode = self.manifest.get('feature_modes', {}).get(kind, 'baseline')
+        if kind == 'demand' and mode == 'augmented':
+            from .adapters import demand_features
+            return demand_features(frame, mode)
+        if kind == 'wind' and mode == 'reference_numeric_only':
+            from .adapters import wind_reference_features
+            return wind_reference_features(frame, self.scalers['wind'])
+        return features(frame, kind)
 
     def predict_targets(self, frame: pd.DataFrame, target_index: pd.DatetimeIndex) -> pd.DataFrame:
         """Rolling one-hour replay: previous-hour observations must be available.
@@ -94,7 +105,9 @@ class H1Forecaster:
             raise ValueError('Targets must be present and nonempty')
         pred = pd.DataFrame(index=target_index)
         for kind in TARGETS:
-            raw = self._raw(features(frame, kind).loc[target_index], kind)
+            raw = self._raw(self._features(frame, kind).loc[target_index], kind)
+            if kind == 'demand' and self.manifest.get('target_modes', {}).get(kind) == 'delta_last':
+                raw = raw + frame.total_load.shift(1).loc[target_index].to_numpy()
             aligned = pd.Series(raw, index=target_index).reindex(frame.index).to_numpy()
             pred[kind] = pd.Series(postprocess(aligned, frame, kind), index=frame.index).loc[target_index]
         pred['net_load'] = pred.demand - pred.solar - pred.wind
@@ -112,8 +125,10 @@ class H1Forecaster:
                   'horizon_hours': 1, 'region_id': 'ERCOT', 'model_version': self.manifest['model_version'],
                   'data_quality_status': 'complete', 'target_families': self.manifest['routing']}
         for kind in TARGETS:
-            raw = float(self._raw(features(extended, kind).iloc[[-1]], kind)[0])
+            raw = float(self._raw(self._features(extended, kind).iloc[[-1]], kind)[0])
             if kind == 'demand':
+                if self.manifest.get('target_modes', {}).get(kind) == 'delta_last':
+                    raw += history.total_load.iloc[-1]
                 value = max(raw, 0)
             elif kind == 'solar':
                 cf = history.solar_generation.iloc[-24] / history.solar_installed.iloc[-24]

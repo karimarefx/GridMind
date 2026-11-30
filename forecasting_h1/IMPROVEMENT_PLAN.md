@@ -1,6 +1,6 @@
 # Step 2, after publishing H1 v1
 
-Status: planned, not trained. Preserve H1 v1 checkpoints and recorded results as the baseline. Do not mix experimental weights into the release bundle.
+Status: first bounded preprocessing study running on `codex/h1-tuning`. H1 v1 is published separately on `codex/h1-baseline`. Preserve its checkpoints and recorded results. Do not mix experimental weights into the release bundle. See `tuning/study_design.json` and `tuning/README.md` for the declared candidates, validation guards and automatic report workflow.
 
 ## Target
 

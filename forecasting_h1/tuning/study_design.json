@@ -1,0 +1,25 @@
+{
+  "purpose": "First bounded preprocessing study for H1 only; preserve published v1",
+  "baseline_commit": "167ed51348b52862005931c69e0894cb8cbf1c1c",
+  "reference_revision": "a0c8d526a2d39280b5604bd8fa3bc23198367f1e",
+  "source_sha256": "de3486a1795551ccbee47f09d69545d974dde38ea7a763601fefe2b42ee642f7",
+  "solar": "Keep the frozen solar model and scaler byte-for-byte unchanged",
+  "demand_candidates": [
+    {"id": "baseline", "features": "baseline", "target": "level", "depth": 4},
+    {"id": "delta_baseline", "features": "baseline", "target": "delta_last", "depth": 4},
+    {"id": "augmented_level", "features": "augmented", "target": "level", "depth": 4},
+    {"id": "augmented_delta_d4", "features": "augmented", "target": "delta_last", "depth": 4},
+    {"id": "augmented_delta_d3", "features": "augmented", "target": "delta_last", "depth": 3},
+    {"id": "augmented_delta_d6", "features": "augmented", "target": "delta_last", "depth": 6}
+  ],
+  "demand_settings": "500 trees, learning rate .05, subsample .8, columns .8, RMSE early stopping 30, seed 42; only declared depth/feature/target changes",
+  "demand_folds": ["2021-2022 training, 2023 validation", "original paper90 training, original paper90 validation"],
+  "demand_selection": "Require MAE and RMSE no worse than matched baseline in both folds, and at least 0.5% MAE improvement on paper90 validation. Select by mean fold MAE then pooled fold RMSE. Otherwise keep v1 demand.",
+  "wind_candidate": "Reference-like calendar-first one-hot features left unscaled; scale only generation/capacity on raw training rows; scale target on raw training rows; preserve common 168-hour supervised eligibility and last-observed capacity clipping",
+  "wind_settings": "Same 128/64 recurrent and Dense64 architecture, dropout .2, Huber, Adam .0002, batch64, max100, patience10/4; seeds 42 then 7 only if seed42 improves primary validation",
+  "wind_confirmation": "If primary validation MAE improves at least 0.5% and RMSE does not worsen, confirm with seed7 on primary fold and matched baseline/reference seed42 on 2023 fold. Require all declared comparisons to improve MAE and not worsen RMSE; otherwise keep v1 wind.",
+  "selection_data": "Development/validation only. No candidate training or selection reads test predictions or computes test scores.",
+  "final_scoring": "After all choices and asset hashes are frozen, evaluate only the assembled candidate on the existing historical test for descriptive comparison. Do not reselect afterward.",
+  "claim_scope": "Previously inspected historical data; not independent future evidence or guaranteed reference superiority",
+  "excluded": ["FCNN", "new split search", "solar tuning", "weather joins", "test-driven calibration", "automatic main merge"]
+}
