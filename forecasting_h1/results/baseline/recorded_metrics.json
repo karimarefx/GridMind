@@ -1,0 +1,30 @@
+{
+  "model_version": "h1-ercot-90-5-5-seed42-v1",
+  "protocol": "90/5/5",
+  "test_n": 1754,
+  "metrics": {
+    "demand": {
+      "mae_mw": 501.1198046498,
+      "rmse_mw": 659.7560080849,
+      "r2": 0.9850297582
+    },
+    "solar": {
+      "mae_mw": 246.5998832902,
+      "rmse_mw": 521.6907633957,
+      "r2": 0.9934841828
+    },
+    "wind": {
+      "mae_mw": 568.8446703844,
+      "rmse_mw": 766.6734660972,
+      "r2": 0.9881580852
+    },
+    "net_load": {
+      "mae_mw": 756.6554186153,
+      "rmse_mw": 1002.6387484732,
+      "r2": 0.9852517834,
+      "mape_percent": 2.7035839357,
+      "rmspe_percent": 3.8638679345
+    }
+  },
+  "note": "Recorded original baseline batch; independently packaged replay matches within 0.01 MW. Retrospective selection."
+}

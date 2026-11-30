@@ -1,0 +1,10 @@
+gridmind_h1/models/** -text whitespace=cr-at-eol
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.ipynb text eol=lf
+results/**/*.csv text eol=lf
+
+.gitattributes text eol=lf
+.gitignore text eol=lf

@@ -1,0 +1,17 @@
+{
+  "issued_at_utc": "2024-10-20T04:00:00+00:00",
+  "target_time_utc": "2024-10-20T05:00:00+00:00",
+  "horizon_hours": 1,
+  "region_id": "ERCOT",
+  "model_version": "h1-ercot-90-5-5-seed42-v1",
+  "data_quality_status": "complete",
+  "target_families": {
+    "demand": "xgboost",
+    "solar": "lstm",
+    "wind": "lstm"
+  },
+  "demand_mw": 44495.6484375,
+  "solar_mw": 1.9066571219628448,
+  "wind_mw": 19113.259765625,
+  "net_load_mw": 25380.482014753034
+}

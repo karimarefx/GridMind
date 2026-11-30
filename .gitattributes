@@ -9,3 +9,6 @@ src/gridmind/diagnosis_context.py -text whitespace=cr-at-eol
 src/gridmind/stage1.py -text whitespace=cr-at-eol
 frontend/public/data/bundle_manifest.json -text whitespace=cr-at-eol
 frontend/public/data/diagnosis/*.json -text whitespace=cr-at-eol
+
+# Preserve the H1 baseline dataset checksum across Windows checkouts.
+data/raw/ercot_2021_2024_hourly.csv -text

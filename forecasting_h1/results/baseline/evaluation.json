@@ -1,0 +1,9 @@
+{
+  "model_version": "h1-ercot-90-5-5-seed42-v1",
+  "partition": "test",
+  "n": 1754,
+  "weights_updated": false,
+  "scalers_refitted": false,
+  "source_sha256": "de3486a1795551ccbee47f09d69545d974dde38ea7a763601fefe2b42ee642f7",
+  "evaluation_type": "retrospective rolling one-hour replay; previously inspected dates"
+}
