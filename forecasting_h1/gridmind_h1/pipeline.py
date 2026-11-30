@@ -92,6 +92,9 @@ class H1Forecaster:
         if kind == 'wind' and mode == 'reference_numeric_only':
             from .adapters import wind_reference_features
             return wind_reference_features(frame, self.scalers['wind'])
+        if kind == 'wind' and mode in ['wind_cf_level', 'wind_cf_ramps']:
+            from .wind_adapters import wind_candidate_features
+            return wind_candidate_features(frame, self.scalers['wind'])
         return features(frame, kind)
 
     def predict_targets(self, frame: pd.DataFrame, target_index: pd.DatetimeIndex) -> pd.DataFrame:
@@ -108,6 +111,9 @@ class H1Forecaster:
             raw = self._raw(self._features(frame, kind).loc[target_index], kind)
             if kind == 'demand' and self.manifest.get('target_modes', {}).get(kind) == 'delta_last':
                 raw = raw + frame.total_load.shift(1).loc[target_index].to_numpy()
+            if kind == 'wind' and self.manifest.get('target_modes', {}).get(kind) in ['capacity_factor', 'cf_delta_last']:
+                from .wind_adapters import decode_wind
+                raw = decode_wind(raw, frame, target_index, self.manifest['target_modes'][kind])
             aligned = pd.Series(raw, index=target_index).reindex(frame.index).to_numpy()
             pred[kind] = pd.Series(postprocess(aligned, frame, kind), index=frame.index).loc[target_index]
         pred['net_load'] = pred.demand - pred.solar - pred.wind
@@ -135,6 +141,9 @@ class H1Forecaster:
                 cf = history.solar_generation.iloc[-24] / history.solar_installed.iloc[-24]
                 value = np.clip(cf + raw, 0, 1.05) * history.solar_installed.iloc[-1]
             else:
+                if self.manifest.get('target_modes', {}).get(kind) in ['capacity_factor', 'cf_delta_last']:
+                    from .wind_adapters import decode_wind
+                    raw = float(decode_wind([raw], extended, pd.DatetimeIndex([target]), self.manifest['target_modes'][kind])[0])
                 value = np.clip(raw, 0, 1.05 * history.wind_installed.iloc[-1])
             result[kind + '_mw'] = float(value)
         result['net_load_mw'] = result['demand_mw'] - result['solar_mw'] - result['wind_mw']

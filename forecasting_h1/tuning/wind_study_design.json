@@ -1,0 +1,25 @@
+{
+  "purpose": "Wind-only study after preserving demand-improved H1 v2",
+  "checkpoint_commit": "02dda54",
+  "checkpoint_tag": "h1-v2-demand-checkpoint",
+  "checkpoint_bundle": "gridmind_h1/models/h1-v2-demand",
+  "fixed": ["demand.json", "solar.keras", "solar_scalers.joblib"],
+  "reference_revision": "a0c8d526a2d39280b5604bd8fa3bc23198367f1e",
+  "candidates": [
+    {"id": "cf_level", "features": "wind_cf_level", "target": "capacity_factor", "units": [128,64,64], "learning_rate": 0.0002},
+    {"id": "cf_delta_ramps", "features": "wind_cf_ramps", "target": "cf_delta_last", "units": [128,64,64], "learning_rate": 0.0002},
+    {"id": "cf_delta_small", "features": "wind_cf_ramps", "target": "cf_delta_last", "units": [64,32,32], "learning_rate": 0.0005}
+  ],
+  "preprocessing": "Scale continuous CF/capacity/ramp inputs on valid raw training rows only; leave training-vocabulary one-hot calendar indicators unscaled. Scale target on eligible training targets only. 24-hour windows; common 168-hour eligibility.",
+  "reconstruction": "CF level or CF change plus last observed CF, multiplied by last observed wind capacity; clip to [0,1.05*last observed capacity]. Never use target-hour measured capacity at inference.",
+  "training": "LSTM from scratch, Huber loss, dropout .2/.2, batch64, shuffle false, maximum100 epochs, early stopping10, LR reduction4, initial seed42",
+  "primary_validation": "Original 90/5/5 training and validation; no test rows in candidate fitting or selection",
+  "first_gate": "At least 0.5% lower primary wind MAE and no higher RMSE than the v2 wind baseline",
+  "shortlist": "At most two passing candidates by primary validation MAE, then RMSE",
+  "fold_confirmation": "Shortlisted candidates must also reduce MAE by at least 0.5% and not increase RMSE on matched 2021-2022 training / 2023 validation. Reuse previously verified baseline fold predictions if supplied; otherwise retrain only that baseline fold.",
+  "seed_confirmation": "Rank passing configurations by mean MAE over the two folds, then pooled RMSE. Require seed7 to pass the primary gate too; fixed seed42 supplies the final checkpoint. Try the second eligible configuration only if the first fails the seed guard.",
+  "fallback": "Keep v2 wind unchanged if no configuration passes every declared guard",
+  "freeze": "Freeze configuration, model/scaler hashes and unchanged demand/solar assets before the single final historical test report. No reselection afterward.",
+  "claim_scope": "Already inspected historical period; retrospective evidence, not independent future confirmation. Reference superiority is a target, not a guarantee. No automatic main merge.",
+  "maximum_new_candidate_fits": 7
+}
