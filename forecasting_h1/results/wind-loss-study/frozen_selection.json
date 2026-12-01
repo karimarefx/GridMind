@@ -1,0 +1,14 @@
+{
+  "wind_choice": null,
+  "selection_data": "validation only",
+  "test_scored_before_freeze": false,
+  "bundle_sha256": {
+    "demand.json": "094873a9370a0e4a371579f3c0c5cbcbc054bc60aaa6928f42abb21a8278ed0b",
+    "solar.keras": "bdc9f3b4c6734dda327fd503c86822a4be3233eb871a820a9c3b5bc314f083d3",
+    "solar_scalers.joblib": "3ea6ac7891d72ab3ed30a3fb1828d7689053b4a503cf9c2f70d3d6684a87d81c",
+    "wind.keras": "645a3c3975311a0bb22af04e093cf9c7ed8897fd59cf8753778f19fec91ead6b",
+    "wind_scalers.joblib": "5942d40c194c393c4921bfae66c9ee64727dea5b4fcab5f4444eeb72f9fce009"
+  },
+  "checkpoint_tag": "h1-v3-wind-checkpoint",
+  "design_sha256": "8320a563a5ad1ce50c435f762202973043dc26bc6afcfe5f34c27e4e013cfdb7"
+}

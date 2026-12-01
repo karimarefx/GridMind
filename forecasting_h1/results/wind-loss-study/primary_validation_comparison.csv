@@ -1,0 +1,4 @@
+id,mae_mw,rmse_mw,passes_primary
+delta_mse_small,483.6375866827693,657.5772959429593,False
+delta_huber_light,479.09328907911566,648.6056800921511,True
+delta_mse_medium,472.0561225705998,639.9181324103619,True

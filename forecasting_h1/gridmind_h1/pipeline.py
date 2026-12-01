@@ -92,7 +92,8 @@ class H1Forecaster:
         if kind == 'wind' and mode == 'reference_numeric_only':
             from .adapters import wind_reference_features
             return wind_reference_features(frame, self.scalers['wind'])
-        if kind == 'wind' and mode in ['wind_cf_level', 'wind_cf_ramps']:
+        if kind == 'wind' and mode in ['wind_cf_level', 'wind_cf_ramps', 'wind_cf_history',
+                                       'wind_cf_variability', 'wind_cf_history_variability']:
             from .wind_adapters import wind_candidate_features
             return wind_candidate_features(frame, self.scalers['wind'])
         return features(frame, kind)
