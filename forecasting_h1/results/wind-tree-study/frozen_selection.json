@@ -1,0 +1,34 @@
+{
+  "choice": null,
+  "primary": [
+    {
+      "id": "delta_d2",
+      "mae_mw": 519.7756111138143,
+      "rmse_mw": 723.2899845829797,
+      "passes_primary": false
+    },
+    {
+      "id": "delta_d3",
+      "mae_mw": 506.63634763652124,
+      "rmse_mw": 701.3139412717007,
+      "passes_primary": false
+    },
+    {
+      "id": "delta_d4",
+      "mae_mw": 496.3423844296537,
+      "rmse_mw": 685.1561162474045,
+      "passes_primary": false
+    },
+    {
+      "id": "delta_l1_d3",
+      "mae_mw": 513.6505282632542,
+      "rmse_mw": 716.2156780175624,
+      "passes_primary": false
+    }
+  ],
+  "fold2023": [],
+  "seed_checks": [],
+  "selection_data": "validation only",
+  "test_scored": false,
+  "checkpoint_tag": "h1-v3-wind-checkpoint"
+}

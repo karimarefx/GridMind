@@ -1,0 +1,17 @@
+{
+  "design_sha256": "d3a697630f7694ea9d1495bc3aedb37b30d98340d7bf2a5c6a6d64e73d8d2119",
+  "code_sha256": {
+    "tuning\\run_wind_tree_study.py": "b14891642bbe72abd7c2a563dcb6464b541d02ca81a4aadc9808a6b752206374",
+    "gridmind_h1\\wind_tree_features.py": "c03757d7dd71710fe811149a686228429a6c2625d4fd4660b63cc7093702bd30",
+    "gridmind_h1\\wind_adapters.py": "54d967ad575f5f6553da8d7b7e006d705be481a7778a7e7331528954d8579b1a",
+    "gridmind_h1\\pipeline.py": "7ad5bdb4f7d5bf30cb05dd70218f3c63942c2b27f3b3b9201be3d09aa58b1009",
+    "gridmind_h1\\features.py": "ba03262b228a0e19ddfac80c2b65092f827b528ca63a5a3c72d64bb72b01a833"
+  },
+  "checkpoint_assets": {
+    "demand.json": "094873a9370a0e4a371579f3c0c5cbcbc054bc60aaa6928f42abb21a8278ed0b",
+    "solar.keras": "bdc9f3b4c6734dda327fd503c86822a4be3233eb871a820a9c3b5bc314f083d3",
+    "solar_scalers.joblib": "3ea6ac7891d72ab3ed30a3fb1828d7689053b4a503cf9c2f70d3d6684a87d81c",
+    "wind.keras": "645a3c3975311a0bb22af04e093cf9c7ed8897fd59cf8753778f19fec91ead6b",
+    "wind_scalers.joblib": "5942d40c194c393c4921bfae66c9ee64727dea5b4fcab5f4444eeb72f9fce009"
+  }
+}
