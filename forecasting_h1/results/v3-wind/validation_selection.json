@@ -1,0 +1,61 @@
+{
+  "choice": {
+    "id": "cf_delta_small",
+    "features": "wind_cf_ramps",
+    "target": "cf_delta_last",
+    "units": [
+      64,
+      32,
+      32
+    ],
+    "learning_rate": 0.0005
+  },
+  "primary_baseline": {
+    "mae_mw": 532.9182047190343,
+    "rmse_mw": 697.9909059555447,
+    "r2": 0.9857397521740332,
+    "n": 1753,
+    "bias_mw": -9.453805410024039
+  },
+  "baseline_2023": {
+    "mae_mw": 854.526000317355,
+    "rmse_mw": 1086.6011702685253,
+    "r2": 0.9705907433896837,
+    "n": 8760,
+    "bias_mw": 50.684599236662585
+  },
+  "shortlist": [
+    "cf_delta_ramps",
+    "cf_delta_small"
+  ],
+  "two_fold_checks": [
+    {
+      "id": "cf_delta_ramps",
+      "primary_mae_mw": 474.0484384033505,
+      "primary_rmse_mw": 648.6044516181224,
+      "fold2023_mae_mw": 653.1692296849075,
+      "fold2023_rmse_mw": 885.0430581665086,
+      "passes_fold": true,
+      "mean_fold_mae": 563.608834044129,
+      "pooled_fold_rmse": 850.1981483883678
+    },
+    {
+      "id": "cf_delta_small",
+      "primary_mae_mw": 482.1804050709497,
+      "primary_rmse_mw": 661.3548635021407,
+      "fold2023_mae_mw": 592.1628213895112,
+      "fold2023_rmse_mw": 799.8178212203164,
+      "passes_fold": true,
+      "mean_fold_mae": 537.1716132302305,
+      "pooled_fold_rmse": 778.4425442590998
+    }
+  ],
+  "seed_checks": [
+    {
+      "id": "cf_delta_small",
+      "seed7_mae_mw": 478.5982532232076,
+      "seed7_rmse_mw": 651.1771318906593,
+      "passes": true
+    }
+  ]
+}

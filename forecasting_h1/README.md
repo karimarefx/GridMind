@@ -134,3 +134,10 @@ git diff --cached --stat
 ```
 
 Run those two commands from the repository root after bringing your branch up to date with the team's remote. No push is performed by this package. Preserve unrelated team files. A separate clean release ZIP includes this folder and the required raw CSV for standalone replay.
+
+
+## Improved wind checkpoint: v3
+
+The recoverable bundle `gridmind_h1/models/h1-v3-wind` combines improved demand XGBoost, unchanged solar LSTM, and the validation-selected smaller wind LSTM. It predicts changes in wind capacity factor with causal ramp features. Minimum history: 168 hours. Pass `--bundle gridmind_h1/models/h1-v3-wind` explicitly; the original default stays v1 for reproducibility.
+
+Full 1,754-hour historical test: wind MAE 550.58 MW, RMSE 765.36 MW; net-load MAE 687.30 MW, RMSE 949.34 MW. Wind improves over v2 in both errors, while combined net-load RMSE rises from 947.11 MW. Demand and solar assets are unchanged. Wind has not yet beaten the reference (537.86 / 741.15 MW). These are retrospective historical results. See `results/v3-wind/` for exact metrics, predictions and validation decisions. The earlier v1/v2 bundles remain intact.
