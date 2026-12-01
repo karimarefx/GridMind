@@ -1,0 +1,48 @@
+{
+  "purpose": "Wind XGBoost with CF-change target and compact causal lags; compare against protected v3 LSTM",
+  "checkpoint_tag": "h1-v3-wind-checkpoint",
+  "checkpoint_commit": "32f05c2",
+  "candidates": [
+    {
+      "id": "delta_d2",
+      "max_depth": 2,
+      "objective": "reg:squarederror"
+    },
+    {
+      "id": "delta_d3",
+      "max_depth": 3,
+      "objective": "reg:squarederror"
+    },
+    {
+      "id": "delta_d4",
+      "max_depth": 4,
+      "objective": "reg:squarederror"
+    },
+    {
+      "id": "delta_l1_d3",
+      "max_depth": 3,
+      "objective": "reg:absoluteerror"
+    }
+  ],
+  "common": {
+    "n_estimators": 1200,
+    "learning_rate": 0.03,
+    "min_child_weight": 20,
+    "reg_lambda": 10,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "tree_method": "hist",
+    "n_jobs": 4,
+    "eval_metric": "mae",
+    "early_stopping_rounds": 50
+  },
+  "target": "Wind CF at target minus most recently observed CF; reconstruct with latest observed capacity, then clip to [0,1.05*capacity]",
+  "features": "Wind CF lags1..24/48/72/168, past rolling mean/std/range6/24/72/168, past ramps1/3/6/24, latest observed capacity, known target cyclic calendar. No scaling required. 168-hour history.",
+  "guards": "At least .5% lower wind MAE and no worse RMSE than v3 on both original validation and matched 2023 fold. Top2 primary finalists by MAE/RMSE. Rank passing by mean-fold MAE then pooled RMSE; seed7 primary confirmation; fixedseed42 for any final candidate.",
+  "maximum_candidate_fits": 8,
+  "test_policy": "No historical test evaluation in this screening runner. Freeze validation selection first; integrate/replay only a passing candidate separately. Historical test is already inspected and retrospective.",
+  "fallback": "Retain v3 unchanged; no automatic main merge or default switch.",
+  "primary_baseline_sha256": "d49f8ef40fbabd8d12d2afb1fc5b6c8cfdf12e285745d7b520f36a4253449f66",
+  "fold_baseline_sha256": "c9fd93aaa592521fa10bf64f8d954846062b463bd880f71181312d06ae7d9395",
+  "fold_metadata_sha256": "44dfc5503cd0761a897bcbb1687e3bd4a2926fc00540ae825378ed28d76ec3a1"
+}

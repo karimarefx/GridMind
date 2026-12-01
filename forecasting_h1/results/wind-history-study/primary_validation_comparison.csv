@@ -1,0 +1,4 @@
+id,mae_mw,rmse_mw,passes_primary
+long_history,487.1581429475997,659.8886129092631,False
+variability,477.875039504364,647.381671971021,True
+history_variability,478.9707061147587,652.0993150162441,True

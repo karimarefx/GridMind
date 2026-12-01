@@ -1,0 +1,12 @@
+{
+  "design_sha256": "289a6ac32dd6dd1fa170e27cde61fd447662b49b1664803202ff33ea0d4e59b3",
+  "code_sha256": {
+    "tuning\\run_wind_history_study.py": "a88d77c6d5c5ebcefb7633ac5a36c2539fa9ea356d35bd8c4cc861eae2e3fa54",
+    "tuning\\run_preprocessing_study.py": "155fb2bf4f561b5f950a94dfc4b14e33c314150f4c9d0d7b769a45b44b591fa4",
+    "gridmind_h1\\features.py": "ba03262b228a0e19ddfac80c2b65092f827b528ca63a5a3c72d64bb72b01a833",
+    "gridmind_h1\\adapters.py": "6f502deaceb1a54fbb94f7edc242402cf86a9911fc0c6f5b676fbd2d6f576369",
+    "gridmind_h1\\wind_adapters.py": "54d967ad575f5f6553da8d7b7e006d705be481a7778a7e7331528954d8579b1a",
+    "gridmind_h1\\pipeline.py": "7ad5bdb4f7d5bf30cb05dd70218f3c63942c2b27f3b3b9201be3d09aa58b1009",
+    "gridmind_h1\\train.py": "72f411578c7103c33c761dcdd292f2ef2413997d6a2c3d53e85e057700ab49c8"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "wind_choice": "baseline",
+  "checkpoint_unchanged": true,
+  "demand_solar_unchanged": true,
+  "test_metrics": [
+    {
+      "target": "demand",
+      "mae_mw": 391.1115449074456,
+      "rmse_mw": 538.8431709374249,
+      "r2": 0.9900141077583672,
+      "n": 1754,
+      "percentage_actual_mw_exclusive": 1.0,
+      "percentage_n": 1754,
+      "mape_percent": 0.801761767119364,
+      "rmspe_percent": 1.0940655844226115
+    },
+    {
+      "target": "solar",
+      "mae_mw": 246.59988329023338,
+      "rmse_mw": 521.6907633956853,
+      "r2": 0.9934841828140305,
+      "n": 1754,
+      "percentage_actual_mw_exclusive": 50.0,
+      "percentage_n": 813,
+      "mape_percent": 15.19006882616791,
+      "rmspe_percent": 54.39791546146846
+    },
+    {
+      "target": "wind",
+      "mae_mw": 550.5752899686942,
+      "rmse_mw": 765.3635986429371,
+      "r2": 0.9881985146793352,
+      "n": 1754,
+      "percentage_actual_mw_exclusive": 50.0,
+      "percentage_n": 1754,
+      "mape_percent": 5.913789351698627,
+      "rmspe_percent": 9.45596516598667
+    },
+    {
+      "target": "net_load",
+      "mae_mw": 687.2965700233577,
+      "rmse_mw": 949.3417164791688,
+      "r2": 0.9867780451758806,
+      "n": 1754,
+      "percentage_actual_mw_exclusive": 0.0,
+      "percentage_n": 1754,
+      "mape_percent": 2.4346003019231253,
+      "rmspe_percent": 3.6545010861644025
+    }
+  ],
+  "example": {
+    "issued_at_utc": "2024-10-20T04:00:00+00:00",
+    "target_time_utc": "2024-10-20T05:00:00+00:00",
+    "horizon_hours": 1,
+    "region_id": "ERCOT",
+    "model_version": "h1-v3-wind-candidate",
+    "data_quality_status": "complete",
+    "target_families": {
+      "demand": "xgboost",
+      "solar": "lstm",
+      "wind": "lstm"
+    },
+    "demand_mw": 44641.97617404514,
+    "solar_mw": 1.9066571219628448,
+    "wind_mw": 19368.227382965266,
+    "net_load_mw": 25271.84213395791
+  },
+  "independent_future_evidence": false,
+  "selection": "validation-only folds and seed guard; no reselection from test"
+}
