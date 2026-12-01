@@ -13,7 +13,7 @@ python tuning/run_wind_ensemble_study.py --smoke
 python tuning/run_wind_ensemble_study.py
 ```
 
-A fresh run folder is required; do not rerun into partial/completed folders. Outputs/log: `tuning/runs/wind_ensemble_v1/`. Inputs and source/checkpoint hashes are recorded. Primary/fold member predictions and aggregate scores are retained. A completed `summary.json` is the completion marker.
+A fresh run folder is required; do not rerun into partial/completed folders. Outputs: `tuning/runs/wind_ensemble_v1/`. The current launched run's training log is `tuning/wind_ensemble_training.log`. Inputs and source/checkpoint hashes are recorded. Primary/fold member predictions and aggregate scores are retained. A completed `summary.json` is the completion marker.
 
 Only a candidate passing both validation guards gets a separate assembled bundle and historical test report, after the choice and all artifact hashes are frozen. Historical test dates were previously inspected; comparison remains retrospective. Keep all wind/net-load metric tradeoffs explicit. Failure retains v3 without scoring a new candidate on test. No automatic replacement, package-default change or main merge.
 

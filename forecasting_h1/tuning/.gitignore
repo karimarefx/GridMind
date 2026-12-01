@@ -5,3 +5,4 @@ smoke_wind_loss/
 smoke_wind_history/
 smoke_wind_tree/
 smoke_wind_ensemble/
+wind_ensemble_training.log
