@@ -1,0 +1,41 @@
+{
+  "purpose": "Equal-weight three-seed ensemble of protected v3 wind LSTM, with no seed/weight selection",
+  "checkpoint_tag": "h1-v3-wind-checkpoint",
+  "checkpoint_commit": "32f05c2",
+  "seeds": [
+    42,
+    7,
+    19
+  ],
+  "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "config": {
+    "id": "cf_delta_small",
+    "features": "wind_cf_ramps",
+    "target": "cf_delta_last",
+    "units": [
+      64,
+      32,
+      32
+    ],
+    "learning_rate": 0.0005
+  },
+  "training": "Exactly the protected v3 architecture/target/features: Huber delta1, dropout.2, Adam.0005, batch64, shufflefalse, max100, ES10, ReduceLR4. Reuse verified seed42 and seed7 primary fits; train primaryseed19 and 2023foldseed7/19 fromscratch.",
+  "maximum_new_full_fits": 3,
+  "acceptance": "Require ensemble MAE at least .5% lower and RMSE no higher than v3 in BOTH original validation and matched2023fold. No choosing seeds, weights or subsets after seeing results; all three fixed seeds contribute.",
+  "aggregation": "Arithmetic mean of individual MW predictions after capacity reconstruction and physical clipping. Each member keeps training-only scalers.",
+  "test_policy": "Freeze validation decision and all bundle hashes before a historical test report only if validation passes. Failed ensemble retains v3 and never scores a new candidate on test. Historicaltest already inspected; retrospective evidence.",
+  "preservation": "Do not overwrite v3, change defaults, merge main or automatically promote on any metric. Keep wind/net-load tradeoffs explicit.",
+  "inputs": {
+    "results/v3-wind/validation_predictions.csv": "d49f8ef40fbabd8d12d2afb1fc5b6c8cfdf12e285745d7b520f36a4253449f66",
+    "results/v3-wind/fold2023_validation_predictions.csv": "c9fd93aaa592521fa10bf64f8d954846062b463bd880f71181312d06ae7d9395",
+    "results/v3-wind/fold2023_run.json": "44dfc5503cd0761a897bcbb1687e3bd4a2926fc00540ae825378ed28d76ec3a1",
+    "tuning/ensemble_inputs/primary_seed7/wind.keras": "5ef8d9ad9eb50bc178d089c2e49d81c9f62b9a6fba0e61ec45cb54e80292503e",
+    "tuning/ensemble_inputs/primary_seed7/wind_scalers.joblib": "5942d40c194c393c4921bfae66c9ee64727dea5b4fcab5f4444eeb72f9fce009",
+    "tuning/ensemble_inputs/primary_seed7/validation_predictions.csv": "473ae885d8e06805dd48461e965d5340aacf81d90197a0bcc8c32f494e9de21f",
+    "tuning/ensemble_inputs/primary_seed7/run.json": "ccdefb88d09b99a73aeca95d16b106099ebc8cf84785e4a50ae69ed395800f28"
+  }
+}

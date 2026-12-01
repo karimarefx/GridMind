@@ -55,9 +55,11 @@ def configure_tensorflow():
 class H1Forecaster:
     """The selected three predictors remain loaded for repeated inference calls."""
 
-    def __init__(self, bundle: str | Path = DEFAULT_BUNDLE):
+    def __init__(self, bundle: str | Path = DEFAULT_BUNDLE, *, _allow_wind_ensemble=False):
         self.bundle = Path(bundle)
         self.manifest = json.loads((self.bundle / 'manifest.json').read_text(encoding='utf-8'))
+        if self.manifest.get('wind_ensemble') and not _allow_wind_ensemble:
+            raise ValueError('Use H1WindEnsemble to load an ensemble bundle')
         if self.manifest.get('status') != 'completed' or self.manifest.get('routing') != {
                 'demand': 'xgboost', 'solar': 'lstm', 'wind': 'lstm'}:
             raise ValueError('A completed H1 bundle is required')
